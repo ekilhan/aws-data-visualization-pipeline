@@ -1,0 +1,10 @@
+[
+  {
+    "TaskID": { "S": "11" },
+    "Category": { "S": "Work" },
+    "TaskName": { "S": "New Task" },
+    "CompletionStatus": { "BOOL": true },
+    "CompletionDate": { "S": "2025-01-15T17:00:00Z" },
+    "CreatedDate": { "S": "2025-01-10T10:00:00Z" }
+  }
+]
