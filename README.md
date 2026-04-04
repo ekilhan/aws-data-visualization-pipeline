@@ -14,15 +14,7 @@ An end-to-end data visualization project that stores task data in **Amazon Dynam
 
 ## 🏗️ Architecture
 
-![Architecture Diagram](assets/architecture-diagram.png)
-
-```
-DynamoDB ──► Lambda (Connector) ──► Athena ──► QuickSight
-                                      │
-                                  S3 (Spill)
-                                      │
-                                    Glue (Schema)
-```
+![Architecture Diagram](docs/architecture-diagram.png)
 
 **Data Flow:**
 
@@ -31,6 +23,20 @@ DynamoDB ──► Lambda (Connector) ──► Athena ──► QuickSight
 3. AWS Glue provides schema metadata so Athena can interpret DynamoDB's structure.
 4. An S3 bucket serves as a **spill location** for query results exceeding Lambda's 6 MB response limit.
 5. QuickSight connects to Athena as a data source and renders interactive visualizations.
+
+---
+
+## 📸 Dashboard
+
+![QuickSight Dashboard](docs/quicksight-dashboard.png)
+
+| DynamoDB Table | Athena Query |
+|---|---|
+| ![DynamoDB](docs/dynamodb-table.png) | ![Athena](docs/athena-query-result.png) |
+
+| Lambda Connector | IAM Role |
+|---|---|
+| ![Lambda](docs/lambda-connector.png) | ![IAM](docs/iam-aws-quicksight-service-role-v0.png) |
 
 ---
 
@@ -79,17 +85,22 @@ This project demonstrates how to:
 
 ```
 aws-data-visualization-pipeline/
-├── assets/
-│   └── architecture-diagram.png        # Infrastructure architecture diagram
 ├── data/
-│   ├── tasks.json                      # 10 sample task items (DynamoDB JSON format)
-│   └── sample-live-update-task.json    # Sample item for live update demo (Part 8)
+│   ├── sample-live-update-task.json     # Sample item for live update demo (Part 8)
+│   └── tasks.json                       # 10 sample task items (DynamoDB JSON format)
+├── docs/
+│   ├── architecture-diagram.png         # Infrastructure architecture diagram
+│   ├── athena-query-result.png          # Athena SQL query result
+│   ├── dynamodb-table.png               # DynamoDB table with task items
+│   ├── iam-aws-quicksight-service-role-v0.png  # IAM role and attached policies
+│   ├── lambda-connector.png             # Lambda connector function
+│   └── quicksight-dashboard.png         # QuickSight dashboard with charts
 ├── iam-policies/
-│   ├── quicksight-invoke-lambda.json   # Allow QuickSight to invoke the connector Lambda
-│   ├── quicksight-s3-spill.json        # Allow QuickSight to read the spill bucket
-│   ├── quicksight-s3-full-access.json  # S3 read/write access for QuickSight
-│   ├── quicksight-iam-read-access.json # IAM read access for QuickSight
-│   └── quicksight-glue-read-access.json# Glue metadata read access for QuickSight
+│   ├── quicksight-glue-read-access.json # Glue metadata read access for QuickSight
+│   ├── quicksight-iam-read-access.json  # IAM read access for QuickSight
+│   ├── quicksight-invoke-lambda.json    # Allow QuickSight to invoke the connector Lambda
+│   ├── quicksight-s3-full-access.json   # S3 read/write access for QuickSight
+│   └── quicksight-s3-spill.json         # Allow QuickSight to read the spill bucket
 └── README.md
 ```
 
